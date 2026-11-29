@@ -1,101 +1,8 @@
 # Program KalkulatorNilaiAkhir
-# Program ini digunakan untuk menghitung nilai yang dibutuhkan dan prioritas nilai yang dibutuhkan untuk mendapat indeks nilai yang diinginkan
+# Program ini digunakan untuk menghitung nilai yang dibutuhkan untuk mendapat indeks nilai yang diinginkan
 
 # Kamus
 # berjalan : Boolean
-
-# Fungsi batas nilai minimal sebuah indeks
-def batas_indeks(indeks, jenis):
-    # Kamus
-    # indeks : String
-    # jenis : int
-
-    # Algoritma
-    if jenis == 1:
-        if indeks == 'A':
-            return 80
-        elif indeks == 'AB':
-            return 73
-        elif indeks == 'B':
-            return 65
-        elif indeks == 'BC':
-            return 57
-        elif indeks == 'C':
-            return 50
-        elif indeks == 'D':
-            return 35
-        elif indeks == 'E':
-            return 0
-    else:
-        if indeks == 'A':
-            return 75
-        elif indeks == 'AB':
-            return 68
-        elif indeks == 'B':
-            return 60
-        elif indeks == 'BC':
-            return 55
-        elif indeks == 'C':
-            return 50
-        elif indeks == 'D':
-            return 45
-        elif indeks == 'E':
-            return 0
-    return -1
-
-# Fungsi mencari indeks dari nilai
-def cari_indeks(nilai, jenis):
-    # Kamus
-    # nilai : float
-    # jenis : int
-
-    # Algoritma
-    if nilai >= batas_indeks('A', jenis):
-        return 'A'
-    elif nilai >= batas_indeks('AB', jenis):
-        return 'AB'
-    elif nilai >= batas_indeks('B', jenis):
-        return 'B'
-    elif nilai >= batas_indeks('BC', jenis):
-        return 'BC'
-    elif nilai >= batas_indeks('C', jenis):
-        return 'C'
-    elif nilai >= batas_indeks('D', jenis):
-        return 'D'
-    else:
-        return 'E'
-
-# Fungsi pembulatan ke atas
-def bulat_ke_atas(x):
-    # Kamus
-    # x : float
-    # hasil : int
-
-    # Algoritma
-    hasil = int(x)
-    if hasil < x - 0.000001:
-        hasil += 1
-    return hasil
-
-# Fungsi menghitung nilai minimal yang dibutuhkan untuk satu komponen kosong
-def hitung_target(target, jenis, total, bobot, nama_kosong):
-    # Kamus
-    # target, nama_kosong : String
-    # jenis : int
-    # total, bobot, butuh, nilai_maks : float
-
-    # Algoritma
-    butuh = (batas_indeks(target, jenis) - total) / bobot
-
-    if butuh <= 0:
-        print("Indeks " + target + " sudah pasti tercapai, bahkan jika nilai " + nama_kosong + " = 0")
-    elif butuh <= 100:
-        print("Untuk mendapat indeks " + target + ", nilai " + nama_kosong + " anda harus minimal", bulat_ke_atas(butuh))
-    else:
-        nilai_maks = total + bobot * 100 + 0.000001
-        print("Nilai anda tidak mencukupi untuk indeks " + target)
-        print("Indeks tertinggi yang dapat anda raih adalah", cari_indeks(nilai_maks, jenis))
-    return
 
 # Fungsi menampilkan menu
 def menu_utama():
@@ -106,10 +13,22 @@ def menu_utama():
     print("1. Kalkulator Indeks Mata Kuliah")
     print("2. Kalkulator Target Nilai")
     return
+# Fungsi menampilkan menu kalkulator
+def menu_kalkulator():
+    # Algoritma
+    print()
+    print("======== Menu Kalkulator ========")
+    print("Pilihan Mata Kuliah yang Tersedia:")
+    print("1. Matematika I")
+    print("2. Fisika Dasar I")
+    print("3. Kimia Dasar I")
+    print("4. Berpikir Komputasional")
+    print("5. Pengantar Prinsip Berkelanjutan")
+    return
 # Fungsi mata kuliah Matematika
 def matematika():
     # Kamus
-    # indeks : Char
+    # indeks : String
     # PKH, KBF1, KBF2, proyek_mini, UTS, UAS : int
     # nilai : float
     
@@ -127,13 +46,13 @@ def matematika():
         indeks = 'A'
     elif nilai >= 73 and nilai < 80:
         indeks = 'AB'
-    elif nilai >= 65 and nilai <73:
+    elif nilai >= 65 and nilai < 73:
         indeks = 'B'
-    elif nilai >= 57 and nilai <65:
+    elif nilai >= 57 and nilai < 65:
         indeks = 'BC'
-    elif nilai >= 50 and nilai <57:
+    elif nilai >= 50 and nilai < 57:
         indeks = 'C'
-    elif nilai >= 35 and nilai <50:
+    elif nilai >= 35 and nilai < 50:
         indeks = 'D'
     elif nilai < 35:
         indeks = 'E'
@@ -143,7 +62,7 @@ def matematika():
 # Fungsi mata kuliah Fisika Dasar I
 def fisika():
     # Kamus
-    # indeks : Strings
+    # indeks : String
     # AU1, AU2, AT, AK, LCE : int
     # nilai : float
 
@@ -176,7 +95,7 @@ def fisika():
 # Fungsi mata kuliah Kimia Dasar I
 def kimia():
     # Kamus
-    # indeks : Strings
+    # indeks : String
     # tugas, kuis1, kuis2, UTS, UAS : int
     # kuis, nilai : float
 
@@ -210,7 +129,7 @@ def kimia():
 # Fungsi mata kuliah Berpikir Komputasional
 def berpikir_komputasional():
     # Kamus
-    # indeks : Strings
+    # indeks : String
     # UTS, projek1, projek2, kuis, praktikum, tugas_kelas : int
     # nilai : float
 
@@ -244,7 +163,7 @@ def berpikir_komputasional():
 # Fungsi mata kuliah Pengantar Prinsip Berkelanjutan
 def berkelanjutan():
     # Kamus
-    # indeks : Strings
+    # indeks : String
     # kuis, tugas_kelompok, UTS, laporan, media : int
     # nilai : float
 
@@ -279,15 +198,30 @@ def target_matematika():
     # Kamus
     # target, nama_kosong : String
     # PKH, KBF1, KBF2, proyek_mini, UTS, UAS : String
-    # kosong : int
-    # total, bobot : float
+    # kosong, hasil : int
+    # batas, total, bobot, butuh : float
 
     # Algoritma
     print("======== Matematika Dasar I (Target Nilai) ========")
     target = input("Indeks yang dituju (A/AB/B/BC/C/D/E): ").upper()
-    if batas_indeks(target, 1) == -1:
+    if target == 'A':
+        batas = 80
+    elif target == 'AB':
+        batas = 73
+    elif target == 'B':
+        batas = 65
+    elif target == 'BC':
+        batas = 57
+    elif target == 'C':
+        batas = 50
+    elif target == 'D':
+        batas = 35
+    elif target == 'E':
+        batas = 0
+    else:
         print("Indeks yang dipilih tidak valid")
         return
+
     print("Kosongkan (tekan Enter) untuk SATU nilai yang dicari")
     PKH = input("Masukkan nilai tugas = ")
     KBF1 = input("Masukkan nilai KBF ke-1 = ")
@@ -340,22 +274,46 @@ def target_matematika():
     if kosong != 1:
         print("Kosongkan tepat satu nilai saja, silahkan ulangi")
     else:
-        hitung_target(target, 1, total, bobot, nama_kosong)
+        butuh = (batas - total) / bobot
+        if butuh <= 0:
+            print("Indeks", target, "sudah pasti tercapai")
+        elif butuh <= 100:
+            hasil = int(butuh)
+            if hasil < butuh - 0.000001:
+                hasil += 1
+            print("Untuk mendapat indeks", target, "nilai", nama_kosong, "anda harus minimal", hasil)
+        else:
+            print("Nilai anda tidak mencukupi untuk indeks", target)
     return
 # Fungsi target nilai Fisika Dasar I
 def target_fisika():
     # Kamus
     # target, nama_kosong : String
     # AU1, AU2, AT, AK, LCE : String
-    # kosong : int
-    # total, bobot : float
+    # kosong, hasil : int
+    # batas, total, bobot, butuh : float
 
     # Algoritma
     print("======== Fisika Dasar I (Target Nilai) ========")
     target = input("Indeks yang dituju (A/AB/B/BC/C/D/E): ").upper()
-    if batas_indeks(target, 2) == -1:
+    if target == 'A':
+        batas = 75
+    elif target == 'AB':
+        batas = 68
+    elif target == 'B':
+        batas = 60
+    elif target == 'BC':
+        batas = 55
+    elif target == 'C':
+        batas = 50
+    elif target == 'D':
+        batas = 45
+    elif target == 'E':
+        batas = 0
+    else:
         print("Indeks yang dipilih tidak valid")
         return
+
     print("Kosongkan (tekan Enter) untuk SATU nilai yang dicari")
     AU1 = input("Masukkan nilai Ujian I (AU1) = ")
     AU2 = input("Masukkan nilai Ujian II (AU2) = ")
@@ -401,22 +359,46 @@ def target_fisika():
     if kosong != 1:
         print("Kosongkan tepat satu nilai saja, silahkan ulangi")
     else:
-        hitung_target(target, 2, total, bobot, nama_kosong)
+        butuh = (batas - total) / bobot
+        if butuh <= 0:
+            print("Indeks", target, "sudah pasti tercapai")
+        elif butuh <= 100:
+            hasil = int(butuh)
+            if hasil < butuh - 0.000001:
+                hasil += 1
+            print("Untuk mendapat indeks", target, "nilai", nama_kosong, "anda harus minimal", hasil)
+        else:
+            print("Nilai anda tidak mencukupi untuk indeks", target)
     return
 # Fungsi target nilai Kimia Dasar I
 def target_kimia():
     # Kamus
     # target, nama_kosong : String
     # tugas, kuis1, kuis2, UTS, UAS : String
-    # kosong : int
-    # total, bobot : float
+    # kosong, hasil : int
+    # batas, total, bobot, butuh : float
 
     # Algoritma
     print("======== Kimia Dasar I (Target Nilai) ========")
     target = input("Indeks yang dituju (A/AB/B/BC/C/D/E): ").upper()
-    if batas_indeks(target, 1) == -1:
+    if target == 'A':
+        batas = 80
+    elif target == 'AB':
+        batas = 73
+    elif target == 'B':
+        batas = 65
+    elif target == 'BC':
+        batas = 57
+    elif target == 'C':
+        batas = 50
+    elif target == 'D':
+        batas = 35
+    elif target == 'E':
+        batas = 0
+    else:
         print("Indeks yang dipilih tidak valid")
         return
+
     print("Kosongkan (tekan Enter) untuk SATU nilai yang dicari")
     tugas = input("Masukkan nilai tugas = ")
     kuis1 = input("Masukkan nilai kuis ke-1 = ")
@@ -462,22 +444,46 @@ def target_kimia():
     if kosong != 1:
         print("Kosongkan tepat satu nilai saja, silahkan ulangi")
     else:
-        hitung_target(target, 1, total, bobot, nama_kosong)
+        butuh = (batas - total) / bobot
+        if butuh <= 0:
+            print("Indeks", target, "sudah pasti tercapai")
+        elif butuh <= 100:
+            hasil = int(butuh)
+            if hasil < butuh - 0.000001:
+                hasil += 1
+            print("Untuk mendapat indeks", target, "nilai", nama_kosong, "anda harus minimal", hasil)
+        else:
+            print("Nilai anda tidak mencukupi untuk indeks", target)
     return
 # Fungsi target nilai Berpikir Komputasional
 def target_berpikir_komputasional():
     # Kamus
     # target, nama_kosong : String
     # UTS, projek1, projek2, kuis, praktikum, tugas_kelas : String
-    # kosong : int
-    # total, bobot : float
+    # kosong, hasil : int
+    # batas, total, bobot, butuh : float
 
     # Algoritma
     print("======== Berpikir Komputasional (Target Nilai) ========")
     target = input("Indeks yang dituju (A/AB/B/BC/C/D/E): ").upper()
-    if batas_indeks(target, 1) == -1:
+    if target == 'A':
+        batas = 80
+    elif target == 'AB':
+        batas = 73
+    elif target == 'B':
+        batas = 65
+    elif target == 'BC':
+        batas = 57
+    elif target == 'C':
+        batas = 50
+    elif target == 'D':
+        batas = 35
+    elif target == 'E':
+        batas = 0
+    else:
         print("Indeks yang dipilih tidak valid")
         return
+
     print("Kosongkan (tekan Enter) untuk SATU nilai yang dicari")
     UTS = input("Masukkan nilai UTS = ")
     projek1 = input("Masukkan nilai Projek I = ")
@@ -530,22 +536,46 @@ def target_berpikir_komputasional():
     if kosong != 1:
         print("Kosongkan tepat satu nilai saja, silahkan ulangi")
     else:
-        hitung_target(target, 1, total, bobot, nama_kosong)
+        butuh = (batas - total) / bobot
+        if butuh <= 0:
+            print("Indeks", target, "sudah pasti tercapai")
+        elif butuh <= 100:
+            hasil = int(butuh)
+            if hasil < butuh - 0.000001:
+                hasil += 1
+            print("Untuk mendapat indeks", target, "nilai", nama_kosong, "anda harus minimal", hasil)
+        else:
+            print("Nilai anda tidak mencukupi untuk indeks", target)
     return
 # Fungsi target nilai Pengantar Prinsip Berkelanjutan
 def target_berkelanjutan():
     # Kamus
     # target, nama_kosong : String
     # kuis, tugas_kelompok, UTS, laporan, media : String
-    # kosong : int
-    # total, bobot : float
+    # kosong, hasil : int
+    # batas, total, bobot, butuh : float
 
     # Algoritma
     print("======== Pengantar Prinsip Berkelanjutan (Target Nilai) ========")
     target = input("Indeks yang dituju (A/AB/B/BC/C/D/E): ").upper()
-    if batas_indeks(target, 1) == -1:
+    if target == 'A':
+        batas = 80
+    elif target == 'AB':
+        batas = 73
+    elif target == 'B':
+        batas = 65
+    elif target == 'BC':
+        batas = 57
+    elif target == 'C':
+        batas = 50
+    elif target == 'D':
+        batas = 35
+    elif target == 'E':
+        batas = 0
+    else:
         print("Indeks yang dipilih tidak valid")
         return
+
     print("Kosongkan (tekan Enter) untuk SATU nilai yang dicari")
     kuis = input("Masukkan nilai kuis online = ")
     tugas_kelompok = input("Masukkan nilai tugas kelas berkelompok = ")
@@ -591,19 +621,16 @@ def target_berkelanjutan():
     if kosong != 1:
         print("Kosongkan tepat satu nilai saja, silahkan ulangi")
     else:
-        hitung_target(target, 1, total, bobot, nama_kosong)
-    return
-# Fungsi menampilkan menu kalkulator
-def menu_kalkulator():
-    # Algoritma
-    print()
-    print("======== Menu Kalkulator ========")
-    print("Pilihan Mata Kuliah yang Tersedia:")
-    print("1. Matematika I")
-    print("2. Fisika Dasar I")
-    print("3. Kimia Dasar I")
-    print("4. Berpikir Komputasional")
-    print("5. Pengantar Prinsip Berkelanjutan")
+        butuh = (batas - total) / bobot
+        if butuh <= 0:
+            print("Indeks", target, "sudah pasti tercapai")
+        elif butuh <= 100:
+            hasil = int(butuh)
+            if hasil < butuh - 0.000001:
+                hasil += 1
+            print("Untuk mendapat indeks", target, "nilai", nama_kosong, "anda harus minimal", hasil)
+        else:
+            print("Nilai anda tidak mencukupi untuk indeks", target)
     return
 # Fungsi mode pertama
 def mode_1():
@@ -655,11 +682,14 @@ berjalan = True
 
 while berjalan:
     menu_utama()
-    pilihan = str(input("Mode yang dipilih (1-2): "))
+    pilihan = str(input("Mode yang dipilih (1-2) atau pilih (3) untuk keluar dari program: "))
     
     if pilihan == "1":
         mode_1()
     elif pilihan == "2":
         mode_2()
+    elif pilihan == "3":
+        berjalan = False
+        print("Terima kasih sudah menggunakan program ini!")
     else:
         print("Mode yang dipilih tidak valid, silahkan pilih Mode yang disediakan")
