@@ -1,14 +1,23 @@
-# Program KalkulaorNilaiAkhir
-# Program ini digunakan untuk menghitung nilai yang dibutuhkan dan prioritas nilai yang dibutuhkan untuk mendapat indeks nilai yang diinginkan
+# Program KalkulatorNilaiAkhir
+# Program ini digunakan untuk menghitung nilai yang dibutuhkan untuk mendapat indeks nilai yang diinginkan
 
 # Kamus
 # berjalan : Boolean
-# pilihan : Strings
+
 # Fungsi menampilkan menu
 def menu_utama():
     # Algoritma
     print()
     print("======== Menu Utama ========")
+    print("Pilihan Mode yang Tersedia:")
+    print("1. Kalkulator Indeks Mata Kuliah")
+    print("2. Kalkulator Target Nilai")
+    return
+# Fungsi menampilkan menu kalkulator
+def menu_kalkulator():
+    # Algoritma
+    print()
+    print("======== Menu Kalkulator ========")
     print("Pilihan Mata Kuliah yang Tersedia:")
     print("1. Matematika I")
     print("2. Fisika Dasar I")
@@ -19,9 +28,9 @@ def menu_utama():
 # Fungsi mata kuliah Matematika
 def matematika():
     # Kamus
-    # indeks : Char
+    # indeks : String
     # PKH, KBF1, KBF2, proyek_mini, UTS, UAS : int
-    # nilai_mtk : float
+    # nilai : float
     
     # Algoritma
     print("======== Matematika Dasar I ========")
@@ -31,19 +40,19 @@ def matematika():
     proyek_mini = int(input("Masukkan nilai proyek mini = "))
     UTS = int(input("Masukkan nilai UTS = "))
     UAS = int(input("Masukkan nilai UAS = "))
-    nilai = float(PKH * 0.1) + float(KBF1 * 0.5) + float(KBF2 * 0.5) + float(proyek_mini * 0.1) + float(UTS * 0.35) + float(UAS * 0.35)
+    nilai = float(PKH * 0.1) + float(KBF1 * 0.05) + float(KBF2 * 0.05) + float(proyek_mini * 0.1) + float(UTS * 0.35) + float(UAS * 0.35)
    
     if nilai >= 80:
         indeks = 'A'
     elif nilai >= 73 and nilai < 80:
         indeks = 'AB'
-    elif nilai >= 65 and nilai <73:
+    elif nilai >= 65 and nilai < 73:
         indeks = 'B'
-    elif nilai >= 57 and nilai <65:
+    elif nilai >= 57 and nilai < 65:
         indeks = 'BC'
-    elif nilai >= 50 and nilai <57:
+    elif nilai >= 50 and nilai < 57:
         indeks = 'C'
-    elif nilai >= 35 and nilai <50:
+    elif nilai >= 35 and nilai < 50:
         indeks = 'D'
     elif nilai < 35:
         indeks = 'E'
@@ -53,7 +62,7 @@ def matematika():
 # Fungsi mata kuliah Fisika Dasar I
 def fisika():
     # Kamus
-    # indeks : Strings
+    # indeks : String
     # AU1, AU2, AT, AK, LCE : int
     # nilai : float
 
@@ -86,7 +95,7 @@ def fisika():
 # Fungsi mata kuliah Kimia Dasar I
 def kimia():
     # Kamus
-    # indeks : Strings
+    # indeks : String
     # tugas, kuis1, kuis2, UTS, UAS : int
     # kuis, nilai : float
 
@@ -100,19 +109,19 @@ def kimia():
     kuis = float(kuis1 + kuis2) / 2
     nilai = float(tugas * 0.05) + float(kuis * 0.25) + float(UTS * 0.35) + float(UAS * 0.35)
 
-    if nilai >= 75:
+    if nilai >= 80:
         indeks = 'A'
-    elif nilai >= 68 and nilai < 75:
+    elif nilai >= 73 and nilai < 80:
         indeks = 'AB'
-    elif nilai >= 60 and nilai < 68:
+    elif nilai >= 65 and nilai < 73:
         indeks = 'B'
-    elif nilai >= 53 and nilai < 60:
+    elif nilai >= 57 and nilai < 65:
         indeks = 'BC'
-    elif nilai >= 45 and nilai < 53:
+    elif nilai >= 50 and nilai < 57:
         indeks = 'C'
-    elif nilai >= 38 and nilai < 45:
+    elif nilai >= 35 and nilai < 50:
         indeks = 'D'
-    elif nilai < 38:
+    elif nilai < 35:
         indeks = 'E'
 
     print("Indeks nilai Mata Kuliah Kimia Dasar I =", indeks)
@@ -120,7 +129,7 @@ def kimia():
 # Fungsi mata kuliah Berpikir Komputasional
 def berpikir_komputasional():
     # Kamus
-    # indeks : Strings
+    # indeks : String
     # UTS, projek1, projek2, kuis, praktikum, tugas_kelas : int
     # nilai : float
 
@@ -154,7 +163,7 @@ def berpikir_komputasional():
 # Fungsi mata kuliah Pengantar Prinsip Berkelanjutan
 def berkelanjutan():
     # Kamus
-    # indeks : Strings
+    # indeks : String
     # kuis, tugas_kelompok, UTS, laporan, media : int
     # nilai : float
 
@@ -184,12 +193,452 @@ def berkelanjutan():
 
     print("Indeks nilai Mata Kuliah Pengantar Prinsip Berkelanjutan =", indeks)
     return
-    
-# Program Utama
-berjalan = True
+# Fungsi target nilai Matematika
+def target_matematika():
+    # Kamus
+    # target, nama_kosong : String
+    # PKH, KBF1, KBF2, proyek_mini, UTS, UAS : String
+    # kosong, hasil : int
+    # batas, total, bobot, butuh : float
 
-while berjalan:
-    menu_utama()
+    # Algoritma
+    print("======== Matematika Dasar I (Target Nilai) ========")
+    target = input("Indeks yang dituju (A/AB/B/BC/C/D/E): ").upper()
+    if target == 'A':
+        batas = 80
+    elif target == 'AB':
+        batas = 73
+    elif target == 'B':
+        batas = 65
+    elif target == 'BC':
+        batas = 57
+    elif target == 'C':
+        batas = 50
+    elif target == 'D':
+        batas = 35
+    elif target == 'E':
+        batas = 0
+    else:
+        print("Indeks yang dipilih tidak valid")
+        return
+
+    print("Kosongkan (tekan Enter) untuk SATU nilai yang dicari")
+    PKH = input("Masukkan nilai tugas = ")
+    KBF1 = input("Masukkan nilai KBF ke-1 = ")
+    KBF2 = input("Masukkan nilai KBF ke-2 = ")
+    proyek_mini = input("Masukkan nilai proyek mini = ")
+    UTS = input("Masukkan nilai UTS = ")
+    UAS = input("Masukkan nilai UAS = ")
+
+    kosong = 0
+    total = 0
+    bobot = 0
+    nama_kosong = ""
+    if PKH == "":
+        kosong += 1
+        bobot = 0.1
+        nama_kosong = "tugas"
+    else:
+        total += float(PKH) * 0.1
+    if KBF1 == "":
+        kosong += 1
+        bobot = 0.05
+        nama_kosong = "KBF ke-1"
+    else:
+        total += float(KBF1) * 0.05
+    if KBF2 == "":
+        kosong += 1
+        bobot = 0.05
+        nama_kosong = "KBF ke-2"
+    else:
+        total += float(KBF2) * 0.05
+    if proyek_mini == "":
+        kosong += 1
+        bobot = 0.1
+        nama_kosong = "proyek mini"
+    else:
+        total += float(proyek_mini) * 0.1
+    if UTS == "":
+        kosong += 1
+        bobot = 0.35
+        nama_kosong = "UTS"
+    else:
+        total += float(UTS) * 0.35
+    if UAS == "":
+        kosong += 1
+        bobot = 0.35
+        nama_kosong = "UAS"
+    else:
+        total += float(UAS) * 0.35
+
+    if kosong != 1:
+        print("Kosongkan tepat satu nilai saja, silahkan ulangi")
+    else:
+        butuh = (batas - total) / bobot
+        if butuh <= 0:
+            print("Indeks", target, "sudah pasti tercapai")
+        elif butuh <= 100:
+            hasil = int(butuh)
+            if hasil < butuh - 0.000001:
+                hasil += 1
+            print("Untuk mendapat indeks", target, "nilai", nama_kosong, "anda harus minimal", hasil)
+        else:
+            print("Nilai anda tidak mencukupi untuk indeks", target)
+    return
+# Fungsi target nilai Fisika Dasar I
+def target_fisika():
+    # Kamus
+    # target, nama_kosong : String
+    # AU1, AU2, AT, AK, LCE : String
+    # kosong, hasil : int
+    # batas, total, bobot, butuh : float
+
+    # Algoritma
+    print("======== Fisika Dasar I (Target Nilai) ========")
+    target = input("Indeks yang dituju (A/AB/B/BC/C/D/E): ").upper()
+    if target == 'A':
+        batas = 75
+    elif target == 'AB':
+        batas = 68
+    elif target == 'B':
+        batas = 60
+    elif target == 'BC':
+        batas = 55
+    elif target == 'C':
+        batas = 50
+    elif target == 'D':
+        batas = 45
+    elif target == 'E':
+        batas = 0
+    else:
+        print("Indeks yang dipilih tidak valid")
+        return
+
+    print("Kosongkan (tekan Enter) untuk SATU nilai yang dicari")
+    AU1 = input("Masukkan nilai Ujian I (AU1) = ")
+    AU2 = input("Masukkan nilai Ujian II (AU2) = ")
+    AT = input("Masukkan nilai tugas (AT) = ")
+    AK = input("Masukkan nilai kuis (AK) = ")
+    LCE = input("Masukkan nilai tugas besar (LCE) = ")
+
+    kosong = 0
+    total = 0
+    bobot = 0
+    nama_kosong = ""
+    if AU1 == "":
+        kosong += 1
+        bobot = 0.3
+        nama_kosong = "Ujian I (AU1)"
+    else:
+        total += float(AU1) * 0.3
+    if AU2 == "":
+        kosong += 1
+        bobot = 0.3
+        nama_kosong = "Ujian II (AU2)"
+    else:
+        total += float(AU2) * 0.3
+    if AT == "":
+        kosong += 1
+        bobot = 0.15
+        nama_kosong = "tugas (AT)"
+    else:
+        total += float(AT) * 0.15
+    if AK == "":
+        kosong += 1
+        bobot = 0.15
+        nama_kosong = "kuis (AK)"
+    else:
+        total += float(AK) * 0.15
+    if LCE == "":
+        kosong += 1
+        bobot = 0.1
+        nama_kosong = "tugas besar (LCE)"
+    else:
+        total += float(LCE) * 0.1
+
+    if kosong != 1:
+        print("Kosongkan tepat satu nilai saja, silahkan ulangi")
+    else:
+        butuh = (batas - total) / bobot
+        if butuh <= 0:
+            print("Indeks", target, "sudah pasti tercapai")
+        elif butuh <= 100:
+            hasil = int(butuh)
+            if hasil < butuh - 0.000001:
+                hasil += 1
+            print("Untuk mendapat indeks", target, "nilai", nama_kosong, "anda harus minimal", hasil)
+        else:
+            print("Nilai anda tidak mencukupi untuk indeks", target)
+    return
+# Fungsi target nilai Kimia Dasar I
+def target_kimia():
+    # Kamus
+    # target, nama_kosong : String
+    # tugas, kuis1, kuis2, UTS, UAS : String
+    # kosong, hasil : int
+    # batas, total, bobot, butuh : float
+
+    # Algoritma
+    print("======== Kimia Dasar I (Target Nilai) ========")
+    target = input("Indeks yang dituju (A/AB/B/BC/C/D/E): ").upper()
+    if target == 'A':
+        batas = 80
+    elif target == 'AB':
+        batas = 73
+    elif target == 'B':
+        batas = 65
+    elif target == 'BC':
+        batas = 57
+    elif target == 'C':
+        batas = 50
+    elif target == 'D':
+        batas = 35
+    elif target == 'E':
+        batas = 0
+    else:
+        print("Indeks yang dipilih tidak valid")
+        return
+
+    print("Kosongkan (tekan Enter) untuk SATU nilai yang dicari")
+    tugas = input("Masukkan nilai tugas = ")
+    kuis1 = input("Masukkan nilai kuis ke-1 = ")
+    kuis2 = input("Masukkan nilai kuis ke-2 = ")
+    UTS = input("Masukkan nilai UTS = ")
+    UAS = input("Masukkan nilai UAS = ")
+
+    kosong = 0
+    total = 0
+    bobot = 0
+    nama_kosong = ""
+    if tugas == "":
+        kosong += 1
+        bobot = 0.05
+        nama_kosong = "tugas"
+    else:
+        total += float(tugas) * 0.05
+    if kuis1 == "":
+        kosong += 1
+        bobot = 0.125
+        nama_kosong = "kuis ke-1"
+    else:
+        total += float(kuis1) * 0.125
+    if kuis2 == "":
+        kosong += 1
+        bobot = 0.125
+        nama_kosong = "kuis ke-2"
+    else:
+        total += float(kuis2) * 0.125
+    if UTS == "":
+        kosong += 1
+        bobot = 0.35
+        nama_kosong = "UTS"
+    else:
+        total += float(UTS) * 0.35
+    if UAS == "":
+        kosong += 1
+        bobot = 0.35
+        nama_kosong = "UAS"
+    else:
+        total += float(UAS) * 0.35
+
+    if kosong != 1:
+        print("Kosongkan tepat satu nilai saja, silahkan ulangi")
+    else:
+        butuh = (batas - total) / bobot
+        if butuh <= 0:
+            print("Indeks", target, "sudah pasti tercapai")
+        elif butuh <= 100:
+            hasil = int(butuh)
+            if hasil < butuh - 0.000001:
+                hasil += 1
+            print("Untuk mendapat indeks", target, "nilai", nama_kosong, "anda harus minimal", hasil)
+        else:
+            print("Nilai anda tidak mencukupi untuk indeks", target)
+    return
+# Fungsi target nilai Berpikir Komputasional
+def target_berpikir_komputasional():
+    # Kamus
+    # target, nama_kosong : String
+    # UTS, projek1, projek2, kuis, praktikum, tugas_kelas : String
+    # kosong, hasil : int
+    # batas, total, bobot, butuh : float
+
+    # Algoritma
+    print("======== Berpikir Komputasional (Target Nilai) ========")
+    target = input("Indeks yang dituju (A/AB/B/BC/C/D/E): ").upper()
+    if target == 'A':
+        batas = 80
+    elif target == 'AB':
+        batas = 73
+    elif target == 'B':
+        batas = 65
+    elif target == 'BC':
+        batas = 57
+    elif target == 'C':
+        batas = 50
+    elif target == 'D':
+        batas = 35
+    elif target == 'E':
+        batas = 0
+    else:
+        print("Indeks yang dipilih tidak valid")
+        return
+
+    print("Kosongkan (tekan Enter) untuk SATU nilai yang dicari")
+    UTS = input("Masukkan nilai UTS = ")
+    projek1 = input("Masukkan nilai Projek I = ")
+    projek2 = input("Masukkan nilai Projek II = ")
+    kuis = input("Masukkan nilai kuis = ")
+    praktikum = input("Masukkan nilai praktikum = ")
+    tugas_kelas = input("Masukkan nilai tugas kelas = ")
+
+    kosong = 0
+    total = 0
+    bobot = 0
+    nama_kosong = ""
+    if UTS == "":
+        kosong += 1
+        bobot = 0.35
+        nama_kosong = "UTS"
+    else:
+        total += float(UTS) * 0.35
+    if projek1 == "":
+        kosong += 1
+        bobot = 0.25
+        nama_kosong = "Projek I"
+    else:
+        total += float(projek1) * 0.25
+    if projek2 == "":
+        kosong += 1
+        bobot = 0.25
+        nama_kosong = "Projek II"
+    else:
+        total += float(projek2) * 0.25
+    if kuis == "":
+        kosong += 1
+        bobot = 0.05
+        nama_kosong = "kuis"
+    else:
+        total += float(kuis) * 0.05
+    if praktikum == "":
+        kosong += 1
+        bobot = 0.1
+        nama_kosong = "praktikum"
+    else:
+        total += float(praktikum) * 0.1
+    if tugas_kelas == "":
+        kosong += 1
+        bobot = 0.025
+        nama_kosong = "tugas kelas"
+    else:
+        total += float(tugas_kelas) * 0.025
+
+    if kosong != 1:
+        print("Kosongkan tepat satu nilai saja, silahkan ulangi")
+    else:
+        butuh = (batas - total) / bobot
+        if butuh <= 0:
+            print("Indeks", target, "sudah pasti tercapai")
+        elif butuh <= 100:
+            hasil = int(butuh)
+            if hasil < butuh - 0.000001:
+                hasil += 1
+            print("Untuk mendapat indeks", target, "nilai", nama_kosong, "anda harus minimal", hasil)
+        else:
+            print("Nilai anda tidak mencukupi untuk indeks", target)
+    return
+# Fungsi target nilai Pengantar Prinsip Berkelanjutan
+def target_berkelanjutan():
+    # Kamus
+    # target, nama_kosong : String
+    # kuis, tugas_kelompok, UTS, laporan, media : String
+    # kosong, hasil : int
+    # batas, total, bobot, butuh : float
+
+    # Algoritma
+    print("======== Pengantar Prinsip Berkelanjutan (Target Nilai) ========")
+    target = input("Indeks yang dituju (A/AB/B/BC/C/D/E): ").upper()
+    if target == 'A':
+        batas = 80
+    elif target == 'AB':
+        batas = 73
+    elif target == 'B':
+        batas = 65
+    elif target == 'BC':
+        batas = 57
+    elif target == 'C':
+        batas = 50
+    elif target == 'D':
+        batas = 35
+    elif target == 'E':
+        batas = 0
+    else:
+        print("Indeks yang dipilih tidak valid")
+        return
+
+    print("Kosongkan (tekan Enter) untuk SATU nilai yang dicari")
+    kuis = input("Masukkan nilai kuis online = ")
+    tugas_kelompok = input("Masukkan nilai tugas kelas berkelompok = ")
+    UTS = input("Masukkan nilai UTS = ")
+    laporan = input("Masukkan nilai activity reports = ")
+    media = input("Masukkan nilai popular media = ")
+
+    kosong = 0
+    total = 0
+    bobot = 0
+    nama_kosong = ""
+    if kuis == "":
+        kosong += 1
+        bobot = 0.1
+        nama_kosong = "kuis online"
+    else:
+        total += float(kuis) * 0.1
+    if tugas_kelompok == "":
+        kosong += 1
+        bobot = 0.1
+        nama_kosong = "tugas kelas berkelompok"
+    else:
+        total += float(tugas_kelompok) * 0.1
+    if UTS == "":
+        kosong += 1
+        bobot = 0.3
+        nama_kosong = "UTS"
+    else:
+        total += float(UTS) * 0.3
+    if laporan == "":
+        kosong += 1
+        bobot = 0.35
+        nama_kosong = "activity reports"
+    else:
+        total += float(laporan) * 0.35
+    if media == "":
+        kosong += 1
+        bobot = 0.15
+        nama_kosong = "popular media"
+    else:
+        total += float(media) * 0.15
+
+    if kosong != 1:
+        print("Kosongkan tepat satu nilai saja, silahkan ulangi")
+    else:
+        butuh = (batas - total) / bobot
+        if butuh <= 0:
+            print("Indeks", target, "sudah pasti tercapai")
+        elif butuh <= 100:
+            hasil = int(butuh)
+            if hasil < butuh - 0.000001:
+                hasil += 1
+            print("Untuk mendapat indeks", target, "nilai", nama_kosong, "anda harus minimal", hasil)
+        else:
+            print("Nilai anda tidak mencukupi untuk indeks", target)
+    return
+# Fungsi mode pertama
+def mode_1():
+    # Kamus
+    # pilihan : String
+    
+    # Algoritma
+    menu_kalkulator()
     pilihan = str(input("Mata Kuliah yang dipilih (1-5): "))
     
     if pilihan == "1":
@@ -204,3 +653,43 @@ while berjalan:
         berkelanjutan()
     else:
         print("Mata Kuliah yang dipilih tidak valid, silahkan pilih Mata Kuliah yang disediakan")
+    return
+# Fungsi mode kedua
+def mode_2():
+    # Kamus
+    # pilihan : String
+
+    # Algoritma
+    menu_kalkulator()
+    pilihan = str(input("Mata Kuliah yang dipilih (1-5): "))
+
+    if pilihan == "1":
+        target_matematika()
+    elif pilihan == "2":
+        target_fisika()
+    elif pilihan == "3":
+        target_kimia()
+    elif pilihan == "4":
+        target_berpikir_komputasional()
+    elif pilihan == "5":
+        target_berkelanjutan()
+    else:
+        print("Mata Kuliah yang dipilih tidak valid, silahkan pilih Mata Kuliah yang disediakan")
+    return
+
+# Program Utama
+berjalan = True
+
+while berjalan:
+    menu_utama()
+    pilihan = str(input("Mode yang dipilih (1-2) atau pilih (3) untuk keluar dari program: "))
+    
+    if pilihan == "1":
+        mode_1()
+    elif pilihan == "2":
+        mode_2()
+    elif pilihan == "3":
+        berjalan = False
+        print("Terima kasih sudah menggunakan program ini!")
+    else:
+        print("Mode yang dipilih tidak valid, silahkan pilih Mode yang disediakan")
