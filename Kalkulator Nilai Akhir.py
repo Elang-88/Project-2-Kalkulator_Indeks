@@ -6,17 +6,6 @@
 # daftar_indeks : array of String
 # batas_jenis1, batas_jenis2 : array of int
 # riwayat : array of String
-
-# Array daftar indeks dan batas nilai minimalnya
-# batas_jenis1 dipakai Matematika, Kimia, Berpikir Komputasional, dan Prinsip Berkelanjutan
-# batas_jenis2 dipakai Fisika
-daftar_indeks = ['A', 'AB', 'B', 'BC', 'C', 'D', 'E']
-batas_jenis1 = [80, 73, 65, 57, 50, 35, 0]
-batas_jenis2 = [75, 68, 60, 55, 50, 45, 0]
-
-# Array untuk menyimpan riwayat perhitungan
-riwayat = []
-
 # Fungsi menampilkan menu
 def menu_utama():
     # Algoritma
@@ -682,6 +671,12 @@ def mode_2():
     return
 
 # Program Utama
+daftar_indeks = ['A', 'AB', 'B', 'BC', 'C', 'D', 'E']
+batas_jenis1 = [80, 73, 65, 57, 50, 35, 0]
+batas_jenis2 = [75, 68, 60, 55, 50, 45, 0]
+
+riwayat = []
+
 berjalan = True
 
 while berjalan:
